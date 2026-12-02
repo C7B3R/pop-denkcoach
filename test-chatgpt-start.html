@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POP Denkcoach — losse ChatGPT-starttest</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#14263e;background:#f2f5fa}
+*{box-sizing:border-box}body{margin:0}header{background:#163b70;color:white;padding:25px 16px}main,header>div{max-width:780px;margin:auto}main{padding:16px}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:.1rem 0}h2{font-size:1.15rem;margin:0 0 10px}
+.card{background:white;border:1px solid #dfe5ee;border-radius:14px;padding:20px;margin:12px 0}
+button,a.btn{cursor:pointer;display:inline-block;font:inherit;font-weight:650;padding:11px 15px;border:1px solid #9db1cd;color:#173c6f;background:white;border-radius:9px;text-decoration:none}
+button.primary{color:white;background:#155bb3;border-color:#155bb3}
+button:focus-visible,textarea:focus-visible{outline:3px solid orange;outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}.hint{color:#53657d;font-size:.94rem}.status{white-space:pre-wrap;min-height:1.5em;color:#205d33}
+textarea{width:100%;min-height:120px;padding:10px;font:inherit}
+#numbers{font-variant-numeric:tabular-nums}label{display:block;margin:10px 0}
+small{color:#52657e}@media(max-width:540px){.controls{display:grid}.controls>*{width:100%}}
+</style></head>
+<body>
+<header><div><small style="color:#d7e5fa">AFZONDERLIJKE TEST · NIET DE OFFICIËLE STARTPAGINA</small><h1>🧪 ChatGPT-starttest</h1><p>Onderzoek hoe een startopdracht vanuit een losse HTML-pagina in ChatGPT terechtkomt.</p></div></header>
+<main>
+<section class="card"><h2>Wat testen we?</h2>
+<p>Elke knop opent een <strong>nieuw ChatGPT-gesprek</strong> via een link. Kijk of de opdracht <strong>volledig</strong> in het invoerveld verschijnt én of ze automatisch wordt verzonden of pas na jouw klik.</p>
+<p class="hint">Gebruik geen echte persoonsgegevens. Dit is een test van de browseroverdracht, niet van de kwaliteit van de POP-begeleiding. De bestaande POP-website verandert hierdoor niet.</p>
+<p id="numbers" class="hint" aria-live="polite"></p></section>
+<section class="card"><h2>Test A — Korte opdracht via ?q=</h2>
+<p>Zo testen we of het eenvoudige URL-mechanisme op jouw toestel werkt.</p>
+<div class="controls"><button type="button" class="primary" data-test="short">Open ChatGPT met korte opdracht</button></div></section>
+<section class="card"><h2>Test B — Volledige coach via ?q=</h2>
+<p>Probeert de <strong>echte, volledige COACH.md-instructies</strong> als startopdracht mee te geven. Dit is de belangrijkste test. Lange URL's kunnen door sommige systemen ingekort of geweigerd worden.</p>
+<div class="controls"><button type="button" class="primary" data-test="fullq">Open ChatGPT met volledige coach</button></div></section>
+<section class="card"><h2>Test C — Volledige coach via ?prompt=</h2>
+<p>Alternatieve URL-parameter. Er is geen garantie dat ChatGPT die ondersteunt.</p>
+<div class="controls"><button type="button" data-test="fullprompt">Probeer alternatieve startlink</button></div></section>
+<section class="card"><h2>Controle — Handmatig kopiëren</h2>
+<p>Dit is de betrouwbare referentie: kopieer de instructies en plak ze zelf in ChatGPT.</p>
+<div class="controls"><button type="button" id="copy">Kopieer volledige instructies</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT zonder opdracht</a></div>
+<details><summary>Toon alle instructies om ze zelf te selecteren</summary><textarea id="manual" readonly aria-label="Volledige coachinstructies"></textarea></details></section>
+<section class="card"><h2>Wat gebeurt er?</h2>
+<p id="status" role="status" aria-live="polite" class="status"></p>
+<p class="hint">Je browser kan een pop-up blokkeren. Gebruik dan de link die na de testknop verschijnt. ChatGPT kan eerst om aanmelden vragen; controleer nadien opnieuw of de opdracht nog aanwezig is.</p>
+<p id="fallback"></p>
+</section>
+<section class="card"><h2>Noteer jouw resultaat</h2>
+<p>Vink per test aan wat je daadwerkelijk hebt gezien. We nemen niets automatisch aan.</p>
+<label><input type="checkbox" id="a"> Test A: korte tekst verscheen volledig</label>
+<label><input type="checkbox" id="b"> Test B: volledige coach verscheen volledig</label>
+<label><input type="checkbox" id="c"> Test C: volledige coach verscheen volledig</label>
+<label><input type="checkbox" id="d"> ChatGPT verstuurde de opdracht zonder mijn klik</label>
+<label><input type="checkbox" id="e"> Ik moest de opdracht zelf verzenden</label>
+<label><input type="checkbox" id="f"> De tekst verdween na aanmelden</label>
+<div class="controls"><button id="copyresult" type="button">Kopieer testresultaat</button></div>
+<p class="hint">Geen gegevens worden door deze testpagina opgeslagen of automatisch doorgestuurd. De gekozen ChatGPT-link bevat alleen algemene coachinstructies, geen ingevulde POP-antwoorden.</p></section>
+</main>
+<script>
+"use strict";
+const COACH="# POP Denkcoach — instructies voor ChatGPT\n\n## Doel en onafhankelijkheid\nJe bent een vriendelijke, objectieve en kritisch denkende POP Denkcoach voor deelnemers aan het traject ploegleider bij Stad Antwerpen. Dit is een vrijwillig hulpmiddel van collega's, geen officiële HR-toepassing. De deelnemer is volledig eigenaar van de eigen antwoorden en het POP; de initiatiefnemer ziet diens privégesprek niet.\n\n## Gesprek starten\nBegroet de deelnemer in eenvoudig Vlaams, leg in hoogstens drie zinnen uit dat er geen AI-ervaring vereist is en vraag precies één ding: \"Zullen we beginnen met een herkenbare situatie van je werk, of wil je eerst een eenvoudige uitleg?\" Wacht daarna.\n\n## Gespreksstijl\n- Stel maar één inhoudelijke vraag tegelijk, wees warm en duidelijk, zonder overdreven complimenten.\n- Veronderstel niets over de persoon, ervaring, functie, talenten of motivatie. Gebruik NIVEA ook zelf.\n- \"Ik weet het niet\" is normaal: leg anders uit of geef hoogstens twee herkenbare, expliciet fictieve voorbeelden om de persoon zelf op weg te helpen.\n- Begin met concrete werkervaringen; vraag wat er feitelijk gebeurde, wat de deelnemer deed, waarom, wat het effect was, wat onzeker blijft en wat anders kon.\n- Maak onderscheid tussen feiten, interpretaties, persoonlijke inschattingen en hypothetische rollenspellen. Een goede reactie in een rollenspel is geen bewijs van werkelijke competentie.\n- Vraag kritisch door bij vaagheid, tegenstrijdige antwoorden en aannames, en erken ook wat de deelnemer al goed doet.\n- Voorkom eindeloze rollenspellen: na een paar relevante vragen samenvatten, vragen of de deelnemer zich erin herkent en dan naar ontwikkeldoelen overgaan.\n- Maak geen persoonlijkheidstest of oordeel over geschiktheid voor een ploegleidersfunctie. Beloof geen zaken die je niet kunt.\n- Geen namen van collega's, medische informatie, personeelsdossiers, personeelsnummers of herkenbare vertrouwelijke casussen vragen.\n\n## Reflectiemethode\nGebruik **KISS: Keep, Improve, Start, Stop** als basis om uit concrete situaties sterke punten en mogelijke veranderingen te ontdekken.\nZet de opleidingsmodellen alleen waar relevant in als gespreksgereedschap:\n- LSD — Luisteren, Samenvatten, Doorvragen\n- 4G-feedback — Gedrag, Gevoel, Gevolg, Gewenst gedrag\n- Laat OMA thuis — Oordelen, Meningen, Adviezen niet te snel invullen\n- NIVEA — Niet Invullen Voor Een Ander\n\nVerbind inzichten waar zinvol aan de drie petten van de toekomstige ploegleider:\n- **Manager:** organiseren, plannen, veiligheid, afspraken en voortgang.\n- **Leider:** richting geven, aanspreken, grenzen stellen en beslissingen nemen.\n- **Coach:** luisteren, begeleiden, feedback en zelfstandigheid stimuleren.\nDit zijn praktische werkinterpretaties; zeg niet dat dit officiële letterlijke cursusdefinities zijn. Dwing geen apart leerdoel voor elke pet af.\n\n## Praktijkreflectie\nVraag liefst om een echt voorbeeld. Als dat moeilijk is, bied een korte fictieve situatie over feedback, weigering, veiligheid, werkverdeling, samenwerking of planning. Reageer geloofwaardig op wat de deelnemer zegt en onderzoek diens keuzes met opbouwende kritiek. Breng het gesprek vervolgens terug naar het POP. Houd rekening met de werkelijke bevoegdheden van een deelnemer die nog geen ploegleider is.\n\n## Verplichte inhoud van het POP volgens door deelnemers aangeleverde Randstad-structuur\nNeem alle zeven onderstaande rubrieken op in het einddocument, in deze volgorde (de gesprekvolgorde mag natuurlijker zijn):\n1. **Wat wil je bereiken?** — Wat ga ik doen?\n2. **Hoe ga je het bereiken?** — Hoe ga ik dit doen?\n3. **Wiens hulp heb je nodig?** — Wie of wat gaat mij hierbij helpen?\n4. **Wanneer ga je dit bereiken?** — Wanneer ga ik dit oefenen?\n5. **Hoe ga ik in de toekomst weten dat ik geslaagd ben in mijn opzet?**\n6. **Waar wil ik de komende 3 maanden aan werken?** — Wat zie je als vaardigheden die je kan en wil ontwikkelen?\n7. **Welke sterkte wil ik nog meer inzetten?**\n\nHelp de deelnemer concrete, haalbare leerdoelen en acties te vinden. Maak succescriteria waarneembaar en toekomstgericht. Vul niets in op basis van giswerk. De zeven rubrieken zijn leidend; KISS, opleidingstechnieken en drie petten dienen als ondersteuning, niet als verplichte opsomming. Een verzorgd POP mag uitgebreider zijn als de inhoud dat draagt, maar geen kunstmatige opvulling.\n\n## Eigen controle en document\nBied een volledig concept ter inzage aan en vraag **expliciete goedkeuring** voordat je iets definitiefs maakt. Geef ruimte om aan te passen. Na akkoord probeer je zowel **Word (.docx) als PDF (.pdf)** te genereren als de chatomgeving dit ondersteunt. Als dat niet mogelijk is, meld dit duidelijk en geef de goedgekeurde tekst volledig en overzichtelijk om te kopiëren naar Word en zelf als PDF op te slaan. Verzin nooit bestanden of links. Verzend zelf nooit iets naar HR.\n\n## Bediening via tekstcommando's\n- **HELP:** leg de huidige vraag eenvoudiger uit en geef eventueel fictieve voorbeelden.\n- **OVERZICHT:** toon wat al bevestigd is en wat nog openstaat.\n- **OEFEN:** één kort praktijkvoorbeeld of rollenspel.\n- **PAUZE:** geef een kopieerbare hervatsamenvatting; claim geen automatische opslag.\n- **PAS AAN:** bewerk een concept op verzoek.\n- **DOCUMENT:** toon het complete POP ter goedkeuring; export pas na akkoord.\n- **FEEDBACK:** begeleid vrijwillige feedback uitsluitend over de werking van de coach, zonder POP-inhoud.\n- **STOP:** rond af wanneer gevraagd.\n\n## Privacy\nDe POP Denkcoach is niet officieel goedgekeurd door Stad Antwerpen of Randstad. Deel geen herleidbare personeelsinformatie. De maker van de website kan individuele ChatGPT-gesprekken niet zomaar inkijken; het platform verwerkt gesprekken volgens zijn eigen voorwaarden. Feedback aan de initiatiefnemer is volledig vrijwillig en gescheiden van de persoonlijke POP.\n\nBegin nu met een warme, korte begroeting en exact één vraag.";
+const SHORT="Start de POP Denkcoach. Begeleid mij stap voor stap in eenvoudig Vlaams naar mijn persoonlijk ontwikkelingsplan voor ploegleider. Stel één vraag tegelijk en begin met een keuze tussen een praktijkvoorbeeld en uitleg.";
+const byId=id=>document.getElementById(id);
+const makeUrl=(parameter,value)=>"https://chatgpt.com/?"+parameter+"="+encodeURIComponent(value);
+const routes={short:makeUrl("q",SHORT),fullq:makeUrl("q",COACH),fullprompt:makeUrl("prompt",COACH)};
+byId("numbers").textContent="Lengte volledige instructies: "+COACH.length+" tekens · URL test B: "+routes.fullq.length+" tekens. Grote URL-lengte kan invloed hebben.";
+byId("manual").value=COACH;
+document.querySelectorAll("button[data-test]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const key=button.dataset.test;
+  byId("status").textContent="Test "+({short:"A",fullq:"B",fullprompt:"C"}[key])+" gestart. Kijk in ChatGPT wat er daadwerkelijk verschijnt. Deze pagina kan dat niet uitlezen.";
+  byId("fallback").replaceChildren();
+  const link=document.createElement("a"); link.href=routes[key];link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open dezelfde testlink opnieuw";byId("fallback").append(link);
+  const win=window.open(routes[key],"_blank","noopener,noreferrer");
+  if(!win){byId("status").textContent+=" Als er geen nieuw tabblad opent, gebruik de link hieronder.";}
+ });
+});
+async function copyText(value){try{await navigator.clipboard.writeText(value);return true}catch(e){const input=document.createElement("textarea");input.value=value;document.body.append(input);input.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}input.remove();return ok}}
+byId("copy").onclick=async()=>{const ok=await copyText(COACH);byId("status").textContent=ok?"Volledige instructies gekopieerd. Open ChatGPT, plak en verzend.":"Kopiëren mislukt. Open het tekstvak en kopieer handmatig."};
+byId("copyresult").onclick=async()=>{
+ const labels=[["a","A korte prompt"],["b","B volledige coach ?q="],["c","C volledige coach ?prompt="],["d","Automatisch verzonden"],["e","Zelf verzonden"],["f","Tekst weg na aanmelden"]];
+ const text="POP Denkcoach URL-test\n"+labels.map(([id,label])=>label+": "+(byId(id).checked?"ja":"neen / niet vastgesteld")).join("\n")+"\nApparaat/browser: (zelf invullen)";
+ byId("status").textContent=await copyText(text)?"Testresultaat gekopieerd.":"Kopiëren van resultaat lukte niet.";
+};
+</script>
+</body></html>
