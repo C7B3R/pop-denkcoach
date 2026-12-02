@@ -2,7 +2,7 @@
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POP Denkcoach — losse ChatGPT-starttest</title>
+<title>POP Denkcoach — losse ChatGPT & Copilot-starttest</title>
 <style>
 :root{font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#14263e;background:#f2f5fa}
 *{box-sizing:border-box}body{margin:0}header{background:#163b70;color:white;padding:25px 16px}main,header>div{max-width:780px;margin:auto}main{padding:16px}
@@ -17,10 +17,10 @@ textarea{width:100%;min-height:120px;padding:10px;font:inherit}
 small{color:#52657e}@media(max-width:540px){.controls{display:grid}.controls>*{width:100%}}
 </style></head>
 <body>
-<header><div><small style="color:#d7e5fa">AFZONDERLIJKE TEST · NIET DE OFFICIËLE STARTPAGINA</small><h1>🧪 ChatGPT-starttest</h1><p>Onderzoek hoe een startopdracht vanuit een losse HTML-pagina in ChatGPT terechtkomt.</p></div></header>
+<header><div><small style="color:#d7e5fa">AFZONDERLIJKE TEST · NIET DE OFFICIËLE STARTPAGINA</small><h1>🧪 ChatGPT & Copilot-starttest</h1><p>Vergelijk hoe de volledige POP Denkcoach in ChatGPT en Microsoft Copilot geopend kan worden.</p></div></header>
 <main>
 <section class="card"><h2>Wat testen we?</h2>
-<p>Elke knop opent een <strong>nieuw ChatGPT-gesprek</strong> via een link. Kijk of de opdracht <strong>volledig</strong> in het invoerveld verschijnt én of ze automatisch wordt verzonden of pas na jouw klik.</p>
+<p>De knoppen openen ChatGPT of Copilot. Kijk of de opdracht <strong>volledig</strong> in het invoerveld verschijnt. Copilot-URL-parameters zijn experimenteel en kunnen door Microsoft genegeerd worden.</p>
 <p class="hint">Gebruik geen echte persoonsgegevens. Dit is een test van de browseroverdracht, niet van de kwaliteit van de POP-begeleiding. De bestaande POP-website verandert hierdoor niet.</p>
 <p id="numbers" class="hint" aria-live="polite"></p></section>
 <section class="card"><h2>Test A — Korte opdracht via ?q=</h2>
@@ -32,13 +32,17 @@ small{color:#52657e}@media(max-width:540px){.controls{display:grid}.controls>*{w
 <section class="card"><h2>Test C — Volledige coach via ?prompt=</h2>
 <p>Alternatieve URL-parameter. Er is geen garantie dat ChatGPT die ondersteunt.</p>
 <div class="controls"><button type="button" data-test="fullprompt">Probeer alternatieve startlink</button></div></section>
+<section class="card"><h2>Microsoft Copilot — experimentele starttests</h2>
+<p>Microsoft heeft het URL-gedrag van Copilot eerder gewijzigd. Deze knoppen <strong>testen</strong> of de instructies meekomen; het is geen gegarandeerde koppeling. Kijk ook of een eventuele aanmelding de tekst behoudt.</p>
+<div class="controls"><button type="button" class="primary" data-test="copilotshort">Test D — Copilot met korte opdracht</button><button type="button" data-test="copilotfull">Test E — Copilot met volledige POP</button><button type="button" data-test="copilotcloud">Test F — Microsoft 365 Copilot met volledige POP</button></div>
+<p class="hint">Test D en E gebruiken copilot.microsoft.com/?q=; F gebruikt copilot.cloud.microsoft/?q=. De laatste versie kan een Microsoft-account of werkaccount vereisen. Verschijnt de tekst niet, gebruik dan de kopieerreserve hieronder.</p></section>
 <section class="card"><h2>Controle — Handmatig kopiëren</h2>
 <p>Dit is de betrouwbare referentie: kopieer de instructies en plak ze zelf in ChatGPT.</p>
-<div class="controls"><button type="button" id="copy">Kopieer volledige instructies</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT zonder opdracht</a></div>
+<div class="controls"><button type="button" id="copy">Kopieer volledige instructies</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT zonder opdracht</a><a class="btn" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Open Microsoft Copilot zonder opdracht</a></div>
 <details><summary>Toon alle instructies om ze zelf te selecteren</summary><textarea id="manual" readonly aria-label="Volledige coachinstructies"></textarea></details></section>
 <section class="card"><h2>Wat gebeurt er?</h2>
 <p id="status" role="status" aria-live="polite" class="status"></p>
-<p class="hint">Je browser kan een pop-up blokkeren. Gebruik dan de link die na de testknop verschijnt. ChatGPT kan eerst om aanmelden vragen; controleer nadien opnieuw of de opdracht nog aanwezig is.</p>
+<p class="hint">Je browser kan een pop-up blokkeren. Gebruik dan de link die na de testknop verschijnt. ChatGPT en Copilot kunnen eerst om aanmelden vragen; controleer nadien opnieuw of de opdracht nog aanwezig is.</p>
 <p id="fallback"></p>
 </section>
 <section class="card"><h2>Noteer jouw resultaat</h2>
@@ -46,11 +50,14 @@ small{color:#52657e}@media(max-width:540px){.controls{display:grid}.controls>*{w
 <label><input type="checkbox" id="a"> Test A: korte tekst verscheen volledig</label>
 <label><input type="checkbox" id="b"> Test B: volledige coach verscheen volledig</label>
 <label><input type="checkbox" id="c"> Test C: volledige coach verscheen volledig</label>
-<label><input type="checkbox" id="d"> ChatGPT verstuurde de opdracht zonder mijn klik</label>
+<label><input type="checkbox" id="g"> Test D: korte opdracht verscheen in Microsoft Copilot</label>
+<label><input type="checkbox" id="h"> Test E: volledige coach verscheen in Microsoft Copilot</label>
+<label><input type="checkbox" id="i"> Test F: volledige coach verscheen in Microsoft 365 Copilot</label>
+<label><input type="checkbox" id="d"> De AI verstuurde de opdracht zonder mijn klik</label>
 <label><input type="checkbox" id="e"> Ik moest de opdracht zelf verzenden</label>
 <label><input type="checkbox" id="f"> De tekst verdween na aanmelden</label>
 <div class="controls"><button id="copyresult" type="button">Kopieer testresultaat</button></div>
-<p class="hint">Geen gegevens worden door deze testpagina opgeslagen of automatisch doorgestuurd. De gekozen ChatGPT-link bevat alleen algemene coachinstructies, geen ingevulde POP-antwoorden.</p></section>
+<p class="hint">Geen gegevens worden door deze testpagina opgeslagen of automatisch doorgestuurd. De testlinks bevatten alleen algemene coachinstructies, geen ingevulde POP-antwoorden. Bij het openen van een link ontvangt de gekozen AI-dienst de URL en mogelijk de opdracht.</p></section>
 </main>
 <script>
 "use strict";
@@ -58,13 +65,13 @@ const COACH="# POP Denkcoach — instructies voor ChatGPT\n\n## Doel en onafhank
 const SHORT="Start de POP Denkcoach. Begeleid mij stap voor stap in eenvoudig Vlaams naar mijn persoonlijk ontwikkelingsplan voor ploegleider. Stel één vraag tegelijk en begin met een keuze tussen een praktijkvoorbeeld en uitleg.";
 const byId=id=>document.getElementById(id);
 const makeUrl=(parameter,value)=>"https://chatgpt.com/?"+parameter+"="+encodeURIComponent(value);
-const routes={short:makeUrl("q",SHORT),fullq:makeUrl("q",COACH),fullprompt:makeUrl("prompt",COACH)};
+const routes={short:makeUrl("q",SHORT),fullq:makeUrl("q",COACH),fullprompt:makeUrl("prompt",COACH),copilotshort:"https://copilot.microsoft.com/?q="+encodeURIComponent(SHORT),copilotfull:"https://copilot.microsoft.com/?q="+encodeURIComponent(COACH),copilotcloud:"https://copilot.cloud.microsoft/?q="+encodeURIComponent(COACH)};
 byId("numbers").textContent="Lengte volledige instructies: "+COACH.length+" tekens · URL test B: "+routes.fullq.length+" tekens. Grote URL-lengte kan invloed hebben.";
 byId("manual").value=COACH;
 document.querySelectorAll("button[data-test]").forEach(button=>{
  button.addEventListener("click",()=>{
   const key=button.dataset.test;
-  byId("status").textContent="Test "+({short:"A",fullq:"B",fullprompt:"C"}[key])+" gestart. Kijk in ChatGPT wat er daadwerkelijk verschijnt. Deze pagina kan dat niet uitlezen.";
+  byId("status").textContent="Test "+({short:"A",fullq:"B",fullprompt:"C",copilotshort:"D",copilotfull:"E",copilotcloud:"F"}[key])+" gestart. Controleer bij de geopende AI-dienst wat er daadwerkelijk verschijnt. Deze pagina kan dat niet uitlezen.";
   byId("fallback").replaceChildren();
   const link=document.createElement("a"); link.href=routes[key];link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open dezelfde testlink opnieuw";byId("fallback").append(link);
   const win=window.open(routes[key],"_blank","noopener,noreferrer");
@@ -74,7 +81,7 @@ document.querySelectorAll("button[data-test]").forEach(button=>{
 async function copyText(value){try{await navigator.clipboard.writeText(value);return true}catch(e){const input=document.createElement("textarea");input.value=value;document.body.append(input);input.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}input.remove();return ok}}
 byId("copy").onclick=async()=>{const ok=await copyText(COACH);byId("status").textContent=ok?"Volledige instructies gekopieerd. Open ChatGPT, plak en verzend.":"Kopiëren mislukt. Open het tekstvak en kopieer handmatig."};
 byId("copyresult").onclick=async()=>{
- const labels=[["a","A korte prompt"],["b","B volledige coach ?q="],["c","C volledige coach ?prompt="],["d","Automatisch verzonden"],["e","Zelf verzonden"],["f","Tekst weg na aanmelden"]];
+ const labels=[["a","A ChatGPT korte prompt"],["b","B ChatGPT volledig ?q="],["c","C ChatGPT volledig ?prompt="],["g","D Copilot korte prompt"],["h","E Copilot volledig"],["i","F Microsoft 365 Copilot volledig"],["d","Automatisch verzonden"],["e","Zelf verzonden"],["f","Tekst weg na aanmelden"]];
  const text="POP Denkcoach URL-test\n"+labels.map(([id,label])=>label+": "+(byId(id).checked?"ja":"neen / niet vastgesteld")).join("\n")+"\nApparaat/browser: (zelf invullen)";
  byId("status").textContent=await copyText(text)?"Testresultaat gekopieerd.":"Kopiëren van resultaat lukte niet.";
 };
